@@ -1,0 +1,144 @@
+/* Navbar Premium Styles - Blueprint v2 Refined */
+:root {
+  --primary-blue: #2563eb;
+  --secondary-green: #10b981;
+  --accent-gold: #f59e0b;
+  --emergency-red: #ef4444;
+  --nav-height: 80px;
+  --top-bar-height: 35px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark {
+  --nav-bg: #0f172a;
+}
+
+/* 🔝 Top Strip Gradient */
+.top-strip-gradient {
+  background: linear-gradient(to right, #1e3a8a, #2563eb);
+}
+
+/* 🧭 Glassmorphism Blueprint */
+.nav-glass-blueprint {
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.dark .nav-glass-blueprint {
+  background: rgba(15, 23, 42, 0.7) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* 🎯 Button Design: Book Appointment (MAIN CTA) */
+.btn-cta-premium {
+  background: linear-gradient(135deg, #4ade80, #3b82f6);
+  color: white;
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 0.5rem 1.5rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-cta-premium:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+.btn-cta-premium::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(45deg);
+  transition: 0.5s;
+  pointer-events: none;
+}
+
+.btn-cta-premium:hover::after {
+  left: 120%;
+}
+
+/* 🔐 Login Button Outline */
+.btn-login-outline {
+  border: 2.5px solid var(--primary-blue);
+  color: var(--primary-blue);
+  font-weight: 700;
+  border-radius: 9999px;
+  padding: 0.5rem 1.5rem;
+  transition: var(--transition);
+}
+
+.btn-login-outline:hover {
+  background: var(--primary-blue);
+  color: white;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+}
+
+/* 🔽 Dropdown Grid Style */
+.dropdown-grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  padding: 1rem;
+}
+
+/* 🌑 Dark Mode Neon Accents */
+.dark .text-neon-blue {
+  color: #60a5fa;
+  text-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+}
+
+.dark .text-neon-green {
+  color: #4ade80;
+  text-shadow: 0 0 10px rgba(74, 222, 128, 0.5);
+}
+
+/* Underline Animation */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--primary-blue);
+  transition: var(--transition);
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* Emergency Blinking */
+.emergency-blink {
+  animation: blink-red 1s infinite alternate;
+}
+
+@keyframes blink-red {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+}
+
+/* Mobile Side Drawer */
+.mobile-drawer-shadow {
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+}
