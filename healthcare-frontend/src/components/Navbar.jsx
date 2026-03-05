@@ -21,11 +21,12 @@ import {
   Clock,
   MapPin,
   Bell,
-  Navigation,
+  Navigation as NavigationIcon,
   MessageSquare,
   AlertCircle,
   Phone,
   ArrowRight,
+  Lock,
 } from "lucide-react";
 
 const Navbar = ({ isDarkMode, toggleDarkMode, language, setLanguage }) => {
@@ -47,17 +48,18 @@ const Navbar = ({ isDarkMode, toggleDarkMode, language, setLanguage }) => {
   const navLinks = [
     { en: "Home", hi: "होम", path: "/" },
     { en: "About", hi: "हमारे बारे में", path: "/about" },
-    { en: "Doctors", hi: "डॉक्टर्स", path: "#doctors" },
-    { en: "Stories", hi: "कहानियां", path: "#stories" },
-    { en: "Contact", hi: "संपर्क", path: "#contact" },
+    { en: "Services", hi: "सेवाएं", path: "/services" },
+    { en: "Doctors", hi: "डॉक्टर्स", path: "/doctors" },
+    { en: "Stories", hi: "कहानियां", path: "/stories" },
+    { en: "Contact", hi: "संपर्क", path: "/contact" },
   ];
 
   const services = [
-    { en: "Cardiology", hi: "कार्डियोलॉजी", icon: "❤️", desc: "Heart Specialist" },
-    { en: "Neurology", hi: "न्यूरोलॉजी", icon: "🧠", desc: "Brain Care" },
-    { en: "Orthopedic", hi: "ऑर्थोपेडिक्स", icon: "🦴", desc: "Bone & Joints" },
-    { en: "Dental", hi: "डेंटल", icon: "😁", desc: "Teeth Care" },
-    { en: "Emergency", hi: "एमर्जेंसी", icon: "🚑", desc: "24/7 Support" },
+    { en: "Cardiology", hi: "कार्डियोलॉजी", icon: "❤️", desc: "Heart Specialist", path: "/services/cardiology" },
+    { en: "Neurology", hi: "न्यूरोलॉजी", icon: "🧠", desc: "Brain Care", path: "/services/neurology" },
+    { en: "Orthopedic", hi: "ऑर्थोपेडिक्स", icon: "🦴", desc: "Bone & Joints", path: "/services/orthopedic" },
+    { en: "Dental", hi: "डेंटल", icon: "😁", desc: "Teeth Care", path: "/services/dental" },
+    { en: "Emergency", hi: "एमर्जेंसी", icon: "🚑", desc: "24/7 Support", path: "/emergency" },
   ];
 
   return (
@@ -85,7 +87,7 @@ const Navbar = ({ isDarkMode, toggleDarkMode, language, setLanguage }) => {
             </button>
             <div className="flex items-center gap-4 opacity-90">
               <div className="flex items-center gap-1.5 cursor-pointer hover:opacity-100">
-                <Navigation size={14} />
+                <NavigationIcon size={14} />
                 <span>Location</span>
               </div>
               <div className="flex items-center gap-1.5 cursor-pointer hover:opacity-100">
@@ -154,24 +156,45 @@ const Navbar = ({ isDarkMode, toggleDarkMode, language, setLanguage }) => {
                     <span className="text-xs font-bold text-gray-400 uppercase tracking-widest">Our Specialties</span>
                   </div>
                   <div className="dropdown-grid-container px-4 py-6">
-                    {services.map((s) => (
-                      <a
-                        key={s.en}
-                        href="#"
-                        className="group/item flex items-start gap-4 p-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-600/10 transition-all border border-transparent hover:border-blue-100 dark:hover:border-blue-500/20"
-                      >
-                        <span className="text-2xl group-hover/item:scale-110 transition-transform">{s.icon}</span>
-                        <div className="flex flex-col">
-                          <span className="font-bold text-sm text-gray-800 dark:text-white group-hover/item:text-blue-600">{isEnglish ? s.en : s.hi}</span>
-                          <span className="text-[11px] text-gray-500 dark:text-gray-400">{s.desc}</span>
-                        </div>
-                      </a>
-                    ))}
+                    {services.map((s) => {
+                      const ServiceContent = (
+                        <>
+                          <span className="text-2xl group-hover/item:scale-110 transition-transform">{s.icon}</span>
+                          <div className="flex flex-col">
+                            <span className="font-bold text-sm text-gray-800 dark:text-white group-hover/item:text-blue-600">{isEnglish ? s.en : s.hi}</span>
+                            <span className="text-[11px] text-gray-500 dark:text-gray-400">{s.desc}</span>
+                          </div>
+                        </>
+                      );
+
+                      return s.path ? (
+                        <Link
+                          key={s.en}
+                          to={s.path}
+                          className="group/item flex items-start gap-4 p-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-600/10 transition-all border border-transparent hover:border-blue-100 dark:hover:border-blue-500/20"
+                          onClick={() => setServicesOpen(false)}
+                        >
+                          {ServiceContent}
+                        </Link>
+                      ) : (
+                        <a
+                          key={s.en}
+                          href="#"
+                          className="group/item flex items-start gap-4 p-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-600/10 transition-all border border-transparent hover:border-blue-100 dark:hover:border-blue-500/20"
+                        >
+                          {ServiceContent}
+                        </a>
+                      );
+                    })}
                   </div>
-                  <div className="p-4 bg-blue-600 text-white flex justify-between items-center group/btn cursor-pointer">
+                  <Link
+                    to="/services"
+                    className="p-4 bg-blue-600 text-white flex justify-between items-center group/btn cursor-pointer"
+                    onClick={() => setServicesOpen(false)}
+                  >
                     <span className="text-sm font-bold">View All Departments</span>
                     <ArrowRight size={16} className="group-hover/btn:translate-x-1 transition-transform" />
-                  </div>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -208,7 +231,7 @@ const Navbar = ({ isDarkMode, toggleDarkMode, language, setLanguage }) => {
 
             <div className="hidden lg:flex items-center gap-4">
               <Link
-                to="/login"
+                to="/register"
                 className="btn-login-outline text-sm"
               >
                 {isEnglish ? "Login" : "लॉगिन"}
@@ -274,10 +297,10 @@ const Navbar = ({ isDarkMode, toggleDarkMode, language, setLanguage }) => {
                 <span className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] px-2 text-neon-blue">Services</span>
                 <div className="grid grid-cols-2 gap-3">
                   {services.map((s) => (
-                    <div key={s.en} className="p-4 rounded-2xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900/50 flex flex-col items-center gap-2">
+                    <Link key={s.en} to={s.path || "#"} onClick={() => setMobileOpen(false)} className="p-4 rounded-2xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900/50 flex flex-col items-center gap-2">
                       <span className="text-2xl">{s.icon}</span>
                       <span className="font-bold text-xs dark:text-white">{isEnglish ? s.en : s.hi}</span>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -300,6 +323,14 @@ const Navbar = ({ isDarkMode, toggleDarkMode, language, setLanguage }) => {
                   {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
                 </button>
               </div>
+              {/* Premium CTA Button */}
+              <Link
+                to="/register"
+                className="px-8 py-3.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full font-black text-[10px] uppercase tracking-[0.2em] shadow-2xl flex items-center gap-3 group/cta hover:bg-blue-600 dark:hover:bg-blue-500 dark:hover:text-white transition-all ring-4 ring-slate-100 dark:ring-white/5 active:scale-95"
+              >
+                <Lock size={14} className="group-hover/cta:rotate-12 transition-transform" />
+                {isEnglish ? "Login / Clinic Connect" : "लॉगिन / क्लिनिक कनेक्ट"}
+              </Link>
               <button className="w-full btn-cta-premium py-4 shadow-xl shadow-blue-500/30">
                 Book Appointment
               </button>
